@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIAD GUIDE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbf8f1;
+      --panel: rgba(255, 255, 255, 0.78);
+      --panel-2: rgba(255, 255, 255, 0.92);
+      --line: rgba(184, 138, 43, 0.18);
+      --text: #231b12;
+      --muted: #6b5b44;
+      --gold: #b88a2b;
+      --gold-2: #d9b25d;
+      --shadow: 0 30px 90px rgba(87, 60, 15, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(234, 189, 92, 0.81), transparent 22%),
+        radial-gradient(circle at 82% 16%, rgba(184, 138, 43, 0.16), transparent 20%),
+        radial-gradient(circle at 80% 82%, rgba(217, 178, 93, 0.445), transparent 24%),
+        linear-gradient(180deg, #fffdf8 0%, var(--bg) 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 999px;
+      pointer-events: none;
+      filter: blur(8px);
+      opacity: 0.9;
+      animation: float 12s ease-in-out infinite;
+    }
+
+    body::before {
+      width: 280px;
+      height: 280px;
+      top: -60px;
+      right: -50px;
+      background: radial-gradient(circle, rgba(217, 178, 93, 0.22), transparent 68%);
+    }
+
+    body::after {
+      width: 220px;
+      height: 220px;
+      bottom: -60px;
+      left: -40px;
+      background: radial-gradient(circle, rgba(184, 138, 43, 0.18), transparent 68%);
+      animation-delay: -4s;
+    }
+
+    .grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(184, 138, 43, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184, 138, 43, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      opacity: 0.35;
+      mask-image: radial-gradient(circle at center, black 58%, transparent 100%);
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      position: relative;
+    }
+
+    .frame {
+      width: min(1050px, 100%);
+      min-height: min(860px, calc(100vh - 48px));
+      padding: 28px;
+      border-radius: 36px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0.72));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      position: relative;
+      overflow: hidden;
+      animation: rise 900ms ease-out both;
+    }
+
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 28px;
+      border: 1px solid rgba(184, 138, 43, 0.10);
+      pointer-events: none;
+    }
+
+    .header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(184, 138, 43, 0.22);
+      background: rgba(184, 138, 43, 0.07);
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(184, 138, 43, 0.08);
+    }
+
+    h1 {
+      margin: 16px 0 8px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(3rem, 6vw, 5.4rem);
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+    }
+
+    .subtitle {
+      margin: 0 auto;
+      max-width: 58ch;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 22px auto 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(184, 138, 43, 0.14);
+      background: var(--panel-2);
+      box-shadow: 0 10px 30px rgba(87, 60, 15, 0.05);
+      min-height: 132px;
+    }
+
+    .service b {
+      display: block;
+      color: var(--gold);
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .service span {
+      display: block;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.94rem;
+    }
+
+    .chat-area {
+      width: min(760px, 100%);
+      min-height: 560px;
+      margin: 26px auto 0;
+      padding: 18px;
+      border-radius: 30px;
+      border: 1px solid rgba(184, 138, 43, 0.16);
+      background:
+        radial-gradient(circle at top, rgba(217, 178, 93, 0.12), transparent 42%),
+        linear-gradient(180deg, #fff, #fbf8f1);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+      position: relative;
+      overflow: hidden;
+      animation: float 10s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    .chat-area::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 22px;
+      border: 1px solid rgba(184, 138, 43, 0.10);
+      pointer-events: none;
+    }
+
+    .chat-note {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      z-index: 2;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.86);
+      border: 1px solid rgba(184, 138, 43, 0.12);
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      backdrop-filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .chat-wrap {
+      position: absolute;
+      inset: 86px 0 0 0;
+      padding: 0 10px 10px;
+    }
+
+    #voiceflow-chat {
+      width: 100%;
+      height: 100%;
+    }
+
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+      color: rgba(108, 93, 72, 0.82);
+      font-size: 0.88rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-12px) scale(1.02); }
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 900px) {
+      .services {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page { padding: 14px; }
+      .frame { padding: 18px; border-radius: 28px; min-height: calc(100vh - 28px); }
+      .chat-area { min-height: 680px; border-radius: 24px; }
+      h1 { font-size: clamp(2.4rem, 12vw, 4rem); }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid"></div>
+  <main class="page">
+    <section class="frame">
+      <header class="header">
+        <div class="eyebrow">RIAD GUIDE</div>
+        <h1>Luxury concierge chat</h1>
+        <p class="subtitle">
+           hotel-style page with a refined service presentation for guests.
+        </p>
+      </header>
+
+      <section class="services" aria-label="Hotel services">
+        <div class="service">
+          <b>Concierge Help</b>
+          <span>Reservations, guest requests, and personalized hotel assistance.</span>
+        </div>
+        <div class="service">
+          <b>Local Guidance</b>
+          <span>City tips, places to visit, and curated recommendations.</span>
+        </div>
+        <div class="service">
+          <b>24/7 Support</b>
+          <span>Always available through the RIAD GUIDE assistant.</span>
+        </div>
+      </section>
+
+      <section class="chat-area">
+        <div class="chat-note">welcome to our service.</div>
+        <div class="chat-wrap">
+          <div id="voiceflow-chat"></div>
+        </div>
+      </section>
+
+      <div class="footer">RIAD GUIDE -  luxury experience</div>
+    </section>
+  </main>
+
+  <script type="text/javascript">
+    (function(d, t) {
+        var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+        v.onload = function() {
+          window.voiceflow.chat.load({
+            verify: { projectID: '6a4153004ae39787070bd5a9' },
+            url: 'https://general-runtime.voiceflow.com',
+            voice: {
+              url: "https://runtime-api.voiceflow.com"
+            }
+          });
+        }
+        v.src = "https://cdn.voiceflow.com/widget-next/bundle.mjs"; v.type = "text/javascript"; s.parentNode.insertBefore(v, s);
+    })(document, 'script');
+  </script>
+</body>
+</html>
